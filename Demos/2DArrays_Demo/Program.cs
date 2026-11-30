@@ -4,6 +4,56 @@
     {
         static void Main(string[] args)
         {
+            #region Creating a 2D array of floats
+
+            // 2D array of floats
+            int rows = 5;
+            int columns = 5;
+            float[,] numbers = new float[rows,columns];             // 25 total elements
+
+            // Print all values in a grid format
+            for(int r = 0; r < rows; r++)                           // Rows
+            {
+                for(int c = 0; c < numbers.GetLength(1); c++)       // Columns
+                {
+                    Console.Write(numbers[r,c] + " ");
+                }
+                Console.WriteLine();
+            }
+
+            #endregion
+
+            #region Add Data to an array with resize
+
+            float[] valueArray = new float[4];
+            valueArray[0] = 10f;
+            valueArray[1] = 20f;
+            valueArray[2] = 30f;
+            valueArray[3] = 40f;
+
+            // Now "add" data 50f to the array!
+            // When done, the array should still be identified as 'valueArray'
+
+            float[] temporaryArray = new float[valueArray.Length + 1];
+
+            for(int i = 0; i < valueArray.Length; i++)
+            {
+                temporaryArray[i] = valueArray[i];
+            }
+
+            temporaryArray[4] = 50f;
+
+            valueArray = temporaryArray;
+
+            // Visualize all the data in the array
+            Console.WriteLine();
+            foreach(float data in valueArray)
+            {
+                Console.WriteLine(data);
+            }
+
+            #endregion
+
             #region Multidimensional (square/rectangular) arrays
 
             // ------------------------------------------------------------------------------------
@@ -25,8 +75,8 @@
             //{
             //    for (int col = 0; col < 5; col++)
             //    {
-            //        table[row][col] = initialValue;
-            //        Console.Write(table[row][col] + " ");
+            //        table[row,col] = initialValue;
+            //        Console.Write(table[row,col] + " ");
             //    }
 
             //    Console.WriteLine();
@@ -43,8 +93,8 @@
             //             - Change loops to find the dimensions of the array
             // ------------------------------------------------------------------------------------
 
-            int rows = 2;
-            int columns = 4;
+            //int rows = 2;
+            //int columns = 4;
 
             // 1. Declare and initialize 'studentPartners' array 4x2 array with data specified from above
             // *** ADD CODE HERE *** //
@@ -99,14 +149,13 @@
             //};
 
             // OR:
-            int[][] numbers = new int[3][];
-            numbers[0] = new int[] { 47, 3, 12 };
-            numbers[1] = new int[] { 51, 74, 20, 27 };
-            numbers[2] = new int[] { 15, 92 };
+            //int[][] numbers = new int[3][];
+            //numbers[0] = new int[] { 47, 3, 12 };
+            //numbers[1] = new int[] { 51, 74, 20, 27 };
+            //numbers[2] = new int[] { 15, 92 };
 
-            // 2. Print the values 47, 51, and 92 by accessing them jagged array
+            // 2. Print the values 47, 51, and 92 by accessing them in the jagged array
             // *** ADD CODE HERE *** //
-
 
 
 
