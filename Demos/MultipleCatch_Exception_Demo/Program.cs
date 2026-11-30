@@ -17,6 +17,8 @@ namespace Exceptions_Sec7
     {
         static void Main(string[] args)
         {
+            #region Basic Try/Catch blocks, no objects
+            /*
             // -------------------------- Need a try block? ------------------------------
             // Try blocks are needed when you call code that might cause an exception.
             // These 2 lines of code won't throw exceptions or crash your program, 
@@ -75,9 +77,11 @@ namespace Exceptions_Sec7
                 //   object ex.
                 Console.WriteLine("Error: " + error.Message);
             }
+            */
+            #endregion
 
 
-            // Third TRY/CATCH block -------------------------------
+            // TRY/CATCH block -------------------------------
             // Create some Player dudes
             // Add them to the PlayerManager's list of Players
             PlayerManager manager = new PlayerManager();

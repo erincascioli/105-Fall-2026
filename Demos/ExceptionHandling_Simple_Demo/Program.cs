@@ -15,7 +15,8 @@
             // Try/Catch blocks handle exceptions when they occur, allowing the program
             //   to run alternate code instead of crashing.
             // ------------------------------------------------------------------------
-            
+
+            // ******************* TRY BLOCK *******************
             try
             {
                 // It would be optimal to check that the index is valid before
@@ -23,51 +24,58 @@
                 //   example is here to demonstrate how to catch exceptions!
                 List<int> numbers = new List<int> { 1, 2, 3 };
                 int index = -3;
-                Console.WriteLine(numbers[index]);      // WILL THROW AN EXCEPTION
+                //Console.WriteLine(numbers[index]);      // WILL THROW AN EXCEPTION
 
-                // Since the line above causes a thrown exception, these next 3 lines will
+                // Since the line above causes a thrown exception, these next lines will
                 //    actually never run. 
-                // As in the situation above, would be far better to check that the divisor is not 0
-                //   rather than placing it in a try/catch... BUT we're learning the syntax for exceptions
-                //   and how they work rather than being completely efficient at the moment...
+                // As in the situation above, would be far better to check that the
+                //   divisor is not 0 rather than placing it in a try/catch...
+                //   BUT we're learning the syntax for exceptions and how they work rather
+                //   than being completely efficient at the moment...
+
+                // DivideByZeroException
                 Console.WriteLine("HI");
                 int zero = 0;
-                int number = 5 / zero;
+                //int number = 5 / zero;
+
+                // FormatException
+                //int myValue = int.Parse("abc");
+
+                // ArgumentOutOfRangeException
+                string longWord = "supercalifragilisticexpialadocious";
+                //longWord.Substring(20, 20);
+
+                // NullReferenceException
+                string otherWord = null!;
+                Console.WriteLine(otherWord.Length);
             }
+            // ******************* CATCH BLOCKS - SPECIFIC FIRST *******************
             // Catch specific exceptions first.
-            // error is now a reference to the Exception object that C# created 
-            // We have access to all of its properties/methods
-            catch (IndexOutOfRangeException error)
-            {
-                // These messages are helpful for the DEVELOPER and not the user
-                // Error messages printed in a catch block are typically for debugging
-                //   for a developer, and not for a user to do anything differently. 
-
-                // Message is one useful property that describes what the error is
-                Console.WriteLine("Out of range " + error.Message);
-
-                // Can also use a stack trace to see the line of offending code
-                Console.WriteLine("Stack trace " + error.StackTrace); 
-            }
+            // The variable error is a reference to the Exception object that C# created .
+            // We have access to all of its properties/methods!
             catch (ArgumentOutOfRangeException error)
             {
-                // Again, these messages are helpful for the DEVELOPER and not the user!
-
-                Console.WriteLine("Out of range " + error.Message);
-                Console.WriteLine("Stack trace " + error.StackTrace);
+                // These messages are helpful for the DEVELOPER and not the user!!!
+                // Error messages printed in a catch block are typically for debugging
+                //   for a developer, and not for a user to do anything differently.
+                Console.WriteLine("Out of range: " + error.Message);
+                Console.WriteLine("Stack trace: " + error.StackTrace);
             }
             catch (DivideByZeroException error)
             {
-                Console.WriteLine("Divide by zero " + error.Message);
+                // Again, these messages are helpful for the DEVELOPER and not the user!
+                // It allows you to do something differently.
+                Console.WriteLine("Divide by zero: " + error.Message);
             }
-            // And catch generic exceptions last
+            // ******************* CATCH BLOCKS - GENERAL LAST *******************
             catch (Exception error)
             {
-                Console.WriteLine("General " + error.Message);
+                Console.WriteLine("General error: " + error.Message);
             }
 
+
             // Code after all of the try/catches will execute.  
-            Console.WriteLine("This will print if the program did not crash");
+            Console.WriteLine("This will print if the program did not crash!");
 
 
             #region Exception Handling Speed
