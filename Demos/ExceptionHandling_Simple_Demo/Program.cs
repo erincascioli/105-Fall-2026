@@ -4,6 +4,38 @@
     {
         static void Main(string[] args)
         {
+            /*
+            // Add 2 or 3 foods to this list of strings.
+            List<string> foods = new List<string>();
+            foods.Add("turkey");
+            foods.Add("stuffing");
+            foods.Add("corn");
+
+            
+            try
+            {
+                int.Parse("abc");
+                Console.WriteLine("This line is before the error");
+                Console.WriteLine(foods[100]);
+                Console.WriteLine("This line is after the error");
+            }
+            catch(ArgumentOutOfRangeException error)
+            {
+                Console.WriteLine("Argument Error! " + error.Message);
+                Console.WriteLine("Length of list is " + foods.Count);
+            }
+            catch(FormatException error)
+            {
+                Console.WriteLine("Format error! " + error.Message);
+            }
+            catch(Exception error)
+            {
+                Console.WriteLine("General error! " + error.Message);
+            }
+            */
+            
+
+
             // ------------------------- TRY/CATCH Blocks -----------------------------
             // Use try/catch blocks only where necessary
             // Anytime you can error-check with conditionals, tryparse, etc. DO SO!!!
@@ -16,6 +48,7 @@
             //   to run alternate code instead of crashing.
             // ------------------------------------------------------------------------
 
+            /*
             // ******************* TRY BLOCK *******************
             try
             {
@@ -76,7 +109,7 @@
 
             // Code after all of the try/catches will execute.  
             Console.WriteLine("This will print if the program did not crash!");
-
+            */
 
             #region Exception Handling Speed
             // --------------------- Exception Handling Speed -------------------------
@@ -85,11 +118,11 @@
             //    with an if statement (a conditional is always the best option!)
             // ------------------------------------------------------------------------
 
-            /*
+            
             // Super quick!  Almost instantaneous!
             int totalValidDivisions = 0;
             int totalThrownExceptions = 0;
-            int iterations = 10000;
+            int iterations = 10_000;
             
             for (int i = 0; i < iterations; i++)
             {
@@ -124,9 +157,10 @@
                 catch(Exception e)
                 {
                     totalThrownExceptions++;
-            
+
                     // DON'T print the error message!  
                     // This will clutter up the Console with 10,000 statements
+                    //Console.WriteLine("In here"+ totalThrownExceptions);
                 }
             }
             
@@ -135,7 +169,7 @@
             // Print out totals to see the elapsed time when creating exceptions 
             Console.WriteLine("How many divisions were ok? " + totalValidDivisions);
             Console.WriteLine("How many exceptions were thrown? " + totalThrownExceptions);
-            */
+            
             #endregion
         }
     }
